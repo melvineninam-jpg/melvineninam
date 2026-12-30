@@ -1,64 +1,72 @@
-MYDFIR-Forge-Threat-Hunt-Portfolio
-A personal collection of threat hunts, detections, and MITRE ATT&CK–mapped investigations, built while being an active member of the MyDFIR SOC Community.
+Findings (What did you find)
 
-This repo doubles as a portfolio to showcase your growth as a SOC analyst — demonstrating how you hunt, investigate, and document findings.
 
-📂 Repository Structure
 
-/detection-queries/ → Reusable KQL/SPL queries and detection logic
+Investigation Summary (What happened)
 
-/hunts/ → Writeups of completed hunts/mini-challenges
 
-/investigations/ → Case reports, modified after community feedback, with screenshots and supporting evidence
 
-📑 Detection Query Template
+Who, What, When, Where, Why, How (Answer as much as possible)
 
-Each entry should include:
 
-Objective: What the query is designed to find
 
-Suspicious Indicators: What analysts should look for in the results
 
-Query: The detection logic itself
 
-🧩 Hunt Template
+Who - Who was involved? 
 
-Each hunt writeup should follow this format:
 
-Technique: MITRE ATT&CK ID & name
 
-Summary: What the technique is and how attackers use it
+What - What happened? 
 
-Detection Strategy: Relevant log sources and suspicious indicators
 
-KQL/SPL: Queries used in the hunt
 
-Triage & Investigation: What to check first, and when to escalate
+When - When did this occur and is it still happening? (Include timezone)
 
-Mitigation & Remediation: How to prevent and respond
 
-🧾 Investigations
 
-All investigation reports should:
+Where - Where in the environment did this happen? 
 
-Incorporate feedback received from the MyDFIR SOC Community
 
-Be posted in /investigations/ as a completed case report
 
-Include supporting evidence such as screenshots, queries, and findings
+Why - Why did this happen? (If known) 
 
-This section highlights your ability to take feedback, improve, and document investigations — a key SOC skill.
 
-🎯 Purpose
 
-This playbook is designed to demonstrate:
+How - How did this happen?
 
-💻 Detection development
 
-🔍 Threat hunting skills
 
-📝 SOC triage & investigations
+Recommendations: (What steps should be taken to reduce risk or stop the activity?)
 
-🗂️ MITRE ATT&CK mapping
 
-Over time, this becomes a portfolio you can showcase in interviews, proving your ability to think, hunt, and communicate like a SOC analyst.
+
+Sample Report
+
+Findings 
+
+Time: 2024-03-11 14:21:18 UTC
+Host: 192.168.10.34
+IOC Domain: evil[.]com
+IOC IP: 1.1.1.1
+Possible Malware Family: Pikabot
+Filename: Pikachu.exe
+SHA256 Hash: aaabbbccc
+
+Investigation
+
+On 2024-03-11 14:21:18 UTC, the user on host: 192.168.10.34 was seen accessing a domain: evil[.]com which led to a download of a file on 2024-03-11 14:22:58 UTC named Pikachu.exe. Based on our investigation, this file has been reported in the wild as malicious and related to Pikabot. Pikabot is a downloader/installer meaning that its purpose is to download and/or install additional malware onto the host. Based on the PCAP provided and evidence available, we cannot say with confidence if the activity is still on-going. 
+
+WHO - Host: 192.168.10.34 
+WHAT - Downloaded a malicious file named: Pikachu.exe after accessing the domain: evil[.]com 
+WHEN: Based on the PCAP, user accessed the site on 2024-03-11 14:21:18 UTC & downloaded the file on 2024-03-11 14:22:58 UTC – we cannot determine if the activity is still on-going nor was the file executed. 
+WHERE: The activity took place on a computer with the IP address 192.168.10.34 
+WHY: The intent behind accessing the malicious domain and downloading the file is not provided. 
+HOW: The user presumably navigated to the domain and initiated a download, either knowingly or unknowingly, which resulted in the Pikachu.exe file being downloaded onto the host machine. 
+
+Recommendations 
+
+1) Check for evidence of execution of Pikachu.exe on the host: 192.168.10.34, if the application had been executed, Immediately isolate this host and consider a forensic investigation to determine the impact of this incident. Otherwise perform a complete wipe of this machine to ensure complete removal of additional artifacts that may be left behind. 
+
+2) Run a query searching for the domains, IPs & file hash of the file downloaded to identify other hosts exhibiting similar behaviors. If additional hosts were found, immediately isolate them as well. 
+
+3) Although domains are relatively easy to change for an attacker, consider placing these domains in a blocklist to prevent additional compromise.
